@@ -110,6 +110,6 @@ const PROFILE = {
   contact: {
     email: "muhdsyabil391@gmail.com",
     phone: "+60 18-353 8078",
-    socials: "https://linktr.ee/muhdsyabil391",
+    socials: "https://beacons.ai/syabilmotion",
   },
 };
