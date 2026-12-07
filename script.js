@@ -40,7 +40,7 @@
   if (P.otherSkills) extra.push(`<b>Also:</b> ${P.otherSkills.map(esc).join(" · ")}`);
   if (P.languages) extra.push(`<b>Languages:</b> ${P.languages.map(esc).join(", ")}`);
   $("#skillsExtra").innerHTML = extra.join("<br>");
-  $("#eduList").innerHTML = (P.education || [])
+  if ($("#eduList")) $("#eduList").innerHTML = (P.education || [])
     .map((e) => `<article class="edu fade"><span class="pill">${esc(e.years)}</span><h3>${esc(e.title)}</h3><p>${esc(e.school)}</p>${e.note ? `<p class="cgpa">${esc(e.note.replace(/[\d.]+/, "")).trim()}<b>${esc((e.note.match(/[\d.]+/) || [""])[0])}</b></p>` : ""}</article>`)
     .join("");
   if (P.resume) $("#resumeBtn").href = P.resume; else $("#resumeBtn").remove();
