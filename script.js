@@ -23,6 +23,8 @@
   $("#heroPhoto").src = P.heroPhoto;
   $("#heroPhoto").alt = P.fullName;
   $("#heroTitle").textContent = P.title;
+  const now = P.experience.find((e) => /present/i.test(e.end[0]));
+  if (now) $("#heroNow").innerHTML = `Currently at <b>${esc(now.company)}</b>`;
   $("#navSocials").href = P.contact.socials;
 
   $("#profilePhoto").src = P.profilePhoto;
@@ -61,7 +63,9 @@
       const bg = pv.img
         ? `<img class="tile-bg" src="${esc(pv.img)}" alt="" loading="lazy">`
         : `<video class="tile-bg" muted loop playsinline preload="none" data-src="${esc(pv.mp4 || videoUrl(pv.video, "480p"))}"${pv.video ? ` poster="assets/posters/${pv.video.slice(7)}.webp"` : ""}></video>`;
-      return `<button class="tile fade" data-i="${i}">${bg}<span>${t.label}</span><small>${n} works</small></button>`;
+      const pics = cols.flatMap((w) => w.items).filter((it) => it.type !== "loop").slice(0, 6);
+      const mosaic = `<div class="tile-mosaic" aria-hidden="true">${pics.map((it) => `<img src="${esc(it.thumb)}" alt="" loading="lazy">`).join("")}</div>`;
+      return `<button class="tile fade" data-i="${i}">${mosaic}${bg}<span>${t.label}</span><small>${n} works</small></button>`;
     })
     .join("");
 
@@ -104,6 +108,62 @@
     });
     $("#hero").addEventListener("mouseleave", () => (img.style.transform = ""));
   }
+
+  /* ---------- hero background clip ---------- */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const heroBg = $("#heroBg");
+  if (!reduce) {
+    heroBg.src = videoUrl("e6c19d_1c4f2ac75324496297f1f5c0ba0b466e", "480p");
+    heroBg.addEventListener("canplay", () => heroBg.classList.add("on"), { once: true });
+    heroBg.play().catch(() => {});
+  }
+
+  /* ---------- filmstrip of real work ---------- */
+  const picks = [];
+  WORKS.forEach((w) => w.items.forEach((it, k) => { if (it.type !== "loop" && k < 3) picks.push({ w, it }); }));
+  // interleave collections so neighbours differ
+  picks.sort((a, b) => a.w.items.indexOf(a.it) - b.w.items.indexOf(b.it));
+  const half = Math.ceil(picks.length / 2);
+  const rows = [picks.slice(0, half), picks.slice(half)];
+  rows.forEach((row, r) => {
+    const html = row
+      .map(({ w, it }) => {
+        const ratio = Math.min(Math.max(it.w / it.h, 0.6), 1.9);
+        return `<figure class="strip-item" style="aspect-ratio:${ratio}" data-w="${WORKS.indexOf(w)}" data-k="${w.items.indexOf(it)}" title="${esc(w.title)}"><img src="${esc(it.thumb)}" alt="${esc(w.title)}" loading="lazy">${it.type === "video" ? '<div class="m-play"></div>' : ""}</figure>`;
+      })
+      .join("");
+    $(`#strip${r + 1}`).innerHTML = html + html; // doubled so it never runs out
+  });
+  const strip = $("#strip"), s1 = $("#strip1"), s2 = $("#strip2");
+  let drift = 0, lastT = 0;
+  const moveStrip = (t) => {
+    const r = strip.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      if (!reduce) drift += (t - lastT) * 0.012; // slow idle drift
+      const half1 = s1.scrollWidth / 2, half2 = s2.scrollWidth / 2;
+      const base = scrollY * 0.35 + drift;
+      s1.style.transform = `translateX(${-(base % half1)}px)`;
+      s2.style.transform = `translateX(${-half2 + (base % half2)}px)`;
+    }
+    lastT = t;
+    requestAnimationFrame(moveStrip);
+  };
+  requestAnimationFrame((t) => { lastT = t; moveStrip(t); });
+  strip.addEventListener("click", (e) => {
+    const f = e.target.closest(".strip-item");
+    if (!f) return;
+    const w = WORKS[+f.dataset.w];
+    flat = w.items.map((it) => ({ it, w }));
+    openLb(+f.dataset.k);
+  });
+
+  /* ---------- experience timeline ---------- */
+  const expList = $("#expList");
+  addEventListener("scroll", () => {
+    const r = expList.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+    expList.style.setProperty("--p", p.toFixed(3));
+  }, { passive: true });
 
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver(

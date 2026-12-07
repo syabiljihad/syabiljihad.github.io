@@ -29,6 +29,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero" id="hero">
+      <video class="hero-bg" id="heroBg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <h1 class="hero-name" id="heroName">
         <span class="line"><span id="heroFirst"></span></span>
         <span class="line"><span id="heroLast"></span></span>
@@ -36,7 +37,16 @@
       <figure class="hero-photo" id="heroPhotoWrap">
         <img id="heroPhoto" alt="" />
       </figure>
-      <p class="hero-title" id="heroTitle"></p>
+      <div class="hero-foot">
+        <p class="hero-title" id="heroTitle"></p>
+        <p class="hero-now" id="heroNow"></p>
+      </div>
+    </section>
+
+    <!-- FILMSTRIP OF REAL WORK -->
+    <section class="strip" id="strip" aria-label="Selected work">
+      <div class="strip-row" id="strip1"></div>
+      <div class="strip-row" id="strip2"></div>
     </section>
 
     <!-- ABOUT -->
@@ -86,8 +96,11 @@
   </main>
 
   <footer class="footer">
-    <span>© <span id="year"></span> <span id="footName"></span></span>
-    <a href="#top">Back to top</a>
+    <div class="foot-big" aria-hidden="true">S.J</div>
+    <div class="foot-row">
+      <span>© <span id="year"></span> <span id="footName"></span></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
 
   <!-- CATEGORY PANEL -->
