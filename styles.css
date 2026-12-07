@@ -4,14 +4,14 @@
   --soft: #bdbdbd;
   --dim: #6b6b6b;
   --line: rgba(255, 255, 255, 0.16);
-  --wide: "Archivo", "Arial Black", sans-serif;
+  --wide: "Courier Prime", "Courier New", monospace;
   --pad: clamp(1.25rem, 5vw, 5rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--fg); font-family: var(--wide); font-stretch: 100%; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { background: var(--bg); color: var(--fg); font-family: var(--wide); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 body.lock { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -19,7 +19,7 @@ img, video { display: block; max-width: 100%; }
 
 /* glowing headings, like the original site */
 .glow {
-  font-family: var(--wide); font-stretch: 125%; font-weight: 900; text-transform: uppercase;
+  font-family: var(--wide); font-weight: 700; text-transform: uppercase;
   font-size: clamp(1.9rem, 4.6vw, 3.8rem); letter-spacing: 0.04em; line-height: 1;
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.55), 0 0 22px rgba(255, 255, 255, 0.25);
 }
@@ -56,7 +56,7 @@ img, video { display: block; max-width: 100%; }
 
 /* ---------- HERO ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; padding: 7rem var(--pad) 3rem; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
-.hero-name { font-family: var(--wide); font-stretch: 125%; font-weight: 800; text-transform: uppercase; line-height: 0.92; letter-spacing: 0.01em; color: transparent; -webkit-text-stroke: 2px var(--fg); position: relative; z-index: 1; }
+.hero-name { font-family: var(--wide); font-weight: 700; text-transform: uppercase; line-height: 0.92; letter-spacing: 0.01em; color: transparent; -webkit-text-stroke: 2px var(--fg); position: relative; z-index: 1; }
 .hero-name .line { display: block; white-space: nowrap; width: max-content; overflow: hidden; }
 .hero-name .line > span { display: inline-block; transform: translateY(100%); transition: transform 1.2s var(--ease); }
 .hero-name .line:last-child { margin-left: 0.4em; }
@@ -137,7 +137,7 @@ img, video { display: block; max-width: 100%; }
 .tile:hover .tile-mosaic { opacity: 0; }
 .tile-bg { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 0.5s, transform 1.2s var(--ease); }
 .tile::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,0.35), rgba(0, 0, 0, 0.75)); z-index: 1; transition: opacity 0.5s; }
-.tile span { position: relative; z-index: 2; font-stretch: 112%; font-weight: 900; text-transform: uppercase; font-size: clamp(1.5rem, 3.6vw, 2.9rem); line-height: 1.08; text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 0 0 24px rgba(255, 255, 255, 0.3); }
+.tile span { position: relative; z-index: 2; font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 3.6vw, 2.9rem); line-height: 1.08; text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 0 0 24px rgba(255, 255, 255, 0.3); }
 .tile small { position: absolute; z-index: 2; bottom: 0.9rem; left: 0; right: 0; font-size: 0.8rem; color: var(--soft); opacity: 0; transition: opacity 0.4s; }
 .tile:hover { box-shadow: 0 0 28px rgba(255, 255, 255, 0.35); transform: translateY(-4px); }
 .tile:hover .tile-bg { opacity: 1; transform: none; }
