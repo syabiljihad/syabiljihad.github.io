@@ -159,7 +159,7 @@ img, video { display: block; max-width: 100%; }
 .contact-links a:hover { text-shadow: 0 0 12px rgba(255, 255, 255, 0.7); }
 
 .footer { padding: 3rem var(--pad) 2rem; border-top: 1px solid var(--line); color: var(--dim); font-size: 0.85rem; overflow: hidden; }
-.foot-big { font-family: "Courier Prime", monospace; font-weight: 700; font-size: clamp(6rem, 26vw, 22rem); line-height: 0.8; text-align: center; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22); user-select: none; margin-bottom: 2rem; transition: -webkit-text-stroke-color 0.6s, text-shadow 0.6s; }
+.foot-big { font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: clamp(5rem, 22vw, 19rem); line-height: 0.85; letter-spacing: 0.02em; text-align: center; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22); user-select: none; margin-bottom: 2rem; transition: -webkit-text-stroke-color 0.6s, text-shadow 0.6s; }
 .foot-big:hover { -webkit-text-stroke-color: #fff; text-shadow: 0 0 30px rgba(255, 255, 255, 0.25); }
 .foot-row { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .footer a:hover { color: var(--fg); }
