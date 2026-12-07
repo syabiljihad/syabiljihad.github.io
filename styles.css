@@ -44,8 +44,8 @@ img, video { display: block; max-width: 100%; }
 /* ---------- NAV ---------- */
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem var(--pad); transition: background 0.3s, padding 0.3s; }
 .nav.solid { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-block: 0.9rem; }
-.logo { font-family: "Courier Prime", monospace; font-weight: 700; font-size: 1.7rem; letter-spacing: 0.02em; }
-.nav-links { display: flex; gap: clamp(1.5rem, 5vw, 4.5rem); font-family: "Courier Prime", monospace; font-weight: 700; font-size: 1.05rem; }
+.logo { font-family: var(--wide); font-stretch: 125%; font-weight: 800; font-size: 1.45rem; letter-spacing: 0.03em; }
+.nav-links { display: flex; gap: clamp(1.5rem, 4vw, 3.5rem); font-family: var(--wide); font-stretch: 112%; font-weight: 500; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
 .nav-links a { opacity: 0.85; transition: opacity 0.2s, text-shadow 0.2s; }
 .nav-links a:hover, .nav-links a.active { opacity: 1; text-shadow: 0 0 10px rgba(255, 255, 255, 0.7); }
 .burger { display: none; width: 40px; height: 40px; position: relative; z-index: 2; }
