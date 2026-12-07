@@ -234,15 +234,38 @@ img, video { display: block; max-width: 100%; }
   .loaded .hero-photo { transform: none; }
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 320px; }
-  .exp { grid-template-columns: 1fr; }
-  .exp-list::before, .exp-list::after { display: none; }
-  .exp-date { padding-bottom: 0; }
-  .exp-date { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem; text-align: left; }
-  .exp-date .until { margin: 0; }
-  .exp-logo { grid-row: 1; justify-self: start; width: 80px; height: 80px; }
   .tiles { grid-template-columns: 1fr; }
   .form { grid-template-columns: 1fr; }
   .form .btn { min-width: 100%; }
+
+  /* ---- mobile: everything centred ---- */
+  .hero-name { align-self: center; }
+  .hero-name .line, .hero-name .line:last-child { margin-left: auto; margin-right: auto; }
+  .hero-foot { justify-content: center; text-align: center; flex-direction: column; align-items: center; gap: 0.6rem; }
+  .about-grid { justify-items: center; text-align: center; }
+  .about-photo { width: 100%; }
+  .tools { justify-content: center; }
+  .skills-extra { margin-top: -0.4rem; }
+  .contact-links { flex-direction: column; align-items: center; text-align: center; }
+  .form label { text-align: left; }
+  .foot-row { justify-content: center; text-align: center; flex-direction: column; align-items: center; }
+
+  /* ---- mobile experience: centred timeline, logo is the node ---- */
+  .exp-list { gap: 3.5rem; }
+  .exp-list::before, .exp-list::after { left: 50%; transform-origin: top; }
+  .exp-list::after { transform: translateX(-50%) scaleY(var(--p)); }
+  .exp-list::before { transform: translateX(-50%); }
+  .exp { position: relative; z-index: 1; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 1rem; background: #000; padding: 0 0.25rem 0.5rem; }
+  .exp-logo { grid-row: 1; justify-self: center; width: 76px; height: 76px; box-shadow: 0 0 0 8px #000; }
+  .exp-logo.mark { font-size: 1.15rem; }
+  .exp-date { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.45rem; padding: 0; background: none; font-size: 0.78rem; }
+  .exp-date .pill { font-size: 1.05rem; min-width: 0; padding: 0.05rem 0.75rem; }
+  .exp-date .until { margin: 0 0.15rem; font-size: 0.85rem; }
+  .exp-body h3 { font-size: 1.45rem; }
+  .exp-role { margin: 0.4rem 0 1.1rem; }
+  .exp-body ul { list-style: none; padding: 0; gap: 0; }
+  .exp-body li { padding: 0.85rem 0; font-size: 0.98rem; line-height: 1.6; }
+  .exp-body li + li { border-top: 1px solid rgba(255, 255, 255, 0.09); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
