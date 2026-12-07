@@ -1,99 +1,84 @@
 /* =========================================================
-   EDIT FAIL INI SAHAJA untuk tukar semua kandungan website.
-   (Edit only this file to change the website content.)
+   MAKLUMAT PERIBADI — edit fail ini untuk tukar teks website.
+   Senarai projek/kerja ada dalam works.js
    ========================================================= */
-const PORTFOLIO = {
-  name: "Syabil", // tukar kepada nama penuh anda
-  role: "Motion Designer & Video Editor",
-  location: "Kuala Lumpur, Malaysia",
-  tagline:
-    "I create motion graphics and videos that help brands tell clear, memorable stories.",
-  // Letak gambar anda dalam folder assets/ dan tukar nama fail di sini.
-  // Kosongkan ("") untuk guna huruf awal nama.
-  photo: "",
-  // Letak resume PDF dalam folder assets/ (cth: assets/resume.pdf).
-  resume: "assets/resume.pdf",
-  available: true, // tunjuk lencana "Open to work"
+const PROFILE = {
+  firstName: "Syabil",
+  lastName: "Jihad",
+  fullName: "Muhammad Syabil Jihad",
+  initials: "S.J",
+  roles: ["Graphic Designer", "Video Editor", "Motion Designer", "3D Artist"],
+  location: "Malaysia",
+  timezone: "Asia/Kuala_Lumpur",
+  available: true, // tunjuk "Available for work"
 
+  heroPhoto: "assets/hero.webp",
+  profilePhoto: "assets/profile.webp",
+  // Letak CV dalam assets/ (cth: "assets/resume.pdf") untuk tunjuk butang Download CV.
+  resume: "",
+
+  intro:
+    "Graphic designer & content creator crafting scroll-stopping videos, motion graphics and brand visuals.",
   about: [
-    "Hi! I'm a motion designer with a passion for turning ideas into engaging visual content. I enjoy working across animation, video editing and graphic design.",
-    "I'm currently looking for a full-time role where I can contribute to a creative team, keep learning and deliver work that makes an impact.",
+    "I am currently working as a Graphic Designer/Content Creator at Fresco Cocoa Supply PLT, where I design and develop high-quality visual content, including informative videos, event posters, and social media posts.",
+    "I create and edit daily video content for social media platforms, enhancing engagement with visually appealing and on-brand storytelling.",
   ],
 
-  stats: [
-    { value: "3+", label: "Years experience" },
-    { value: "40+", label: "Projects completed" },
-    { value: "15+", label: "Happy clients" },
+  tools: [
+    { short: "Ps", name: "Photoshop", color: "#31a8ff" },
+    { short: "Ai", name: "Illustrator", color: "#ff9a00" },
+    { short: "Pr", name: "Premiere Pro", color: "#9999ff" },
+    { short: "Ae", name: "After Effects", color: "#9999ff" },
+    { short: "Bl", name: "Blender", color: "#f5792a" },
+    { short: "Dv", name: "DaVinci Resolve", color: "#e0c341" },
   ],
 
-  skills: [
-    { group: "Motion & Video", items: ["After Effects", "Premiere Pro", "DaVinci Resolve", "Cinema 4D"] },
-    { group: "Design", items: ["Illustrator", "Photoshop", "Figma", "Typography"] },
-    { group: "Soft Skills", items: ["Communication", "Teamwork", "Time Management", "Problem Solving"] },
-  ],
+  services: ["Video Editing", "Motion Graphics", "VFX / Compositing", "3D", "Brand Identity", "Social Media Design"],
 
   experience: [
     {
-      title: "Motion Designer",
-      company: "Company Name Sdn Bhd",
-      period: "2024 — Present",
+      company: "Fresco Cocoa Supply PLT",
+      role: "Graphic Designer (Sales & Marketing Department)",
+      start: "Sep 2025",
+      end: "Present",
+      logo: "assets/logos/fresco.webp",
       points: [
-        "Produced 30+ animated social media videos per month for brand campaigns.",
-        "Collaborated with the marketing team to plan storyboards and visual concepts.",
+        "Produced daily multimedia content (graphics & short-form videos) for TikTok, Facebook, Instagram and YouTube to strengthen brand visibility and audience engagement.",
+        "Filmed and edited product training videos for street-food machines (e.g., waffle, kayaball, sostel, popcorn & ice cream machines) for promotional and educational use.",
+        "Managed the company’s social media platforms, including content planning, posting, community engagement and initial customer inquiries before directing leads to the sales team.",
+        "Designed marketing materials such as posters, flyers, booth visuals and the company’s product catalogue for campaigns, events and brand promotions.",
       ],
     },
     {
-      title: "Freelance Video Editor",
-      company: "Self-employed",
-      period: "2022 — 2024",
+      company: "Menara Media Dot My PLT",
+      role: "Young Executive Content Creative",
+      start: "Nov 2023",
+      end: "Aug 2025",
+      logo: "assets/logos/menara.webp",
       points: [
-        "Edited promotional videos, event highlights and YouTube content for clients.",
-        "Managed projects end-to-end from brief to final delivery.",
+        "Design and develop high-quality visual content such as informative videos, event posters, social media posts.",
+        "Create and edit daily video content for social media platforms, enhancing engagement through visually appealing, on-brand storytelling.",
+        "Stay up-to-date with the latest trends and technologies in graphic design, and suggest new creative concepts and techniques.",
       ],
     },
-  ],
-
-  projects: [
     {
-      title: "Brand Launch Animation",
-      category: "Motion Graphics",
-      description: "A 30-second animated explainer for a product launch campaign.",
-      image: "", // cth: "assets/project1.jpg"
-      link: "#", // link ke YouTube / Behance / Google Drive
-      tags: ["After Effects", "Illustrator"],
-    },
-    {
-      title: "Event Highlight Video",
-      category: "Video Editing",
-      description: "Cinematic highlight reel for a corporate annual dinner.",
-      image: "",
-      link: "#",
-      tags: ["Premiere Pro", "Color Grading"],
-    },
-    {
-      title: "Social Media Series",
-      category: "Content",
-      description: "A series of short-form reels that grew engagement by 120%.",
-      image: "",
-      link: "#",
-      tags: ["Reels", "Motion"],
-    },
-  ],
-
-  education: [
-    {
-      title: "Diploma in Multimedia Design",
-      place: "University / College Name",
-      period: "2019 — 2022",
+      company: "YADIM (Yayasan Dakwah Islamiah Malaysia)",
+      role: "Internship in Media Department",
+      start: "Jan 2023",
+      end: "Mar 2023",
+      logo: "assets/logos/yadim.webp",
+      points: [
+        "Update news on YADIM website and social media daily.",
+        "Produce infographic e-posters for social media.",
+        "Help with broadcasting YADIM programs weekly.",
+      ],
     },
   ],
 
   contact: {
-    email: "youremail@example.com",
-    phone: "+60 12-345 6789",
-    linkedin: "https://www.linkedin.com/in/your-profile",
-    github: "https://github.com/syabilmotion",
-    behance: "", // kosongkan jika tiada
-    instagram: "",
+    email: "muhdsyabil391@gmail.com",
+    phone: "+60183538078",
+    whatsapp: "60183538078", // nombor tanpa + untuk link WhatsApp
+    socials: [{ label: "Linktree", url: "https://linktr.ee/muhdsyabil391" }],
   },
 };

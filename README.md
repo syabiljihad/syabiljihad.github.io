@@ -1,23 +1,24 @@
-# Portfolio Website
+# Portfolio — Muhammad Syabil Jihad
 
-Website portfolio peribadi — ringkas, responsif (telefon & desktop), ada mod gelap/terang, dan mudah diedit.
+Website portfolio peribadi: tema gelap sinematik, animasi scroll, kursor khas, galeri video & gambar dengan lightbox. Statik sepenuhnya (HTML/CSS/JS), tiada build.
 
-## Cara edit kandungan
-Semua teks (nama, jawatan, kemahiran, pengalaman, projek, hubungan) ada dalam **`data.js`**. Edit fail itu sahaja — tak perlu sentuh HTML/CSS.
+## Cara edit
+| Fail | Isi |
+| --- | --- |
+| `data.js` | Nama, jawatan, bio, toolkit, pengalaman kerja, hubungan |
+| `works.js` | Senarai koleksi kerja (video, VFX, animasi, 3D, branding, design) |
+| `assets/` | Gambar (WebP), poster video, logo syarikat |
 
-- Gambar profil & gambar projek → letak dalam folder `assets/`, kemudian tulis path dalam `data.js`.
-- CV → letak `assets/resume.pdf`.
+- **CV**: letak `assets/resume.pdf`, kemudian set `resume: "assets/resume.pdf"` dalam `data.js`. Butang *Download CV* akan muncul.
+- **Video** dimainkan terus dari pelayan video Wix (`video.wixstatic.com`) sebab saiznya terlalu besar untuk GitHub (~320MB). Jangan padam video tu dari akaun Wix.
+- **Tambah projek**: tambah objek baru dalam `works.js` (contoh ikut koleksi sedia ada). Untuk gambar, letak fail dalam `assets/img/...` dan isi `src` + `thumb`.
 
 ## Tengok secara lokal
-Buka `index.html` terus dalam browser, atau:
-
 ```bash
 python3 -m http.server 8000
 ```
+Buka http://localhost:8000
 
-kemudian buka http://localhost:8000
-
-## Publish percuma dengan GitHub Pages
-1. Push ke branch `main`.
-2. GitHub repo → **Settings → Pages** → Source: *Deploy from a branch* → Branch: `main` / `(root)` → Save.
-3. Website akan live di `https://<username>.github.io/portfolio/` dalam beberapa minit.
+## Live
+GitHub → **Settings → Pages** → Deploy from a branch → `main` / `(root)`.
+URL: https://syabilmotion.github.io/portfolio/
