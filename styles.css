@@ -229,7 +229,8 @@ img, video { display: block; max-width: 100%; }
   .burger { display: block; }
   .hero { justify-content: flex-start; padding-top: 8rem; }
   .hero > .hero-photo { position: relative; }
-  .hero-photo { position: relative; right: auto; top: auto; margin: 2.5rem 0 0 auto; width: 52vw; max-width: 280px; transform: translateX(30px); }
+  .hero-photo { position: relative; right: auto; top: auto; margin: 2.5rem auto 0; width: 58vw; max-width: 300px; transform: translateY(30px); }
+  .hero-photo img { transform: rotateY(-12deg) rotateX(3deg); }
   .loaded .hero-photo { transform: none; }
   .about-grid { grid-template-columns: 1fr; }
   .about-photo { max-width: 320px; }
