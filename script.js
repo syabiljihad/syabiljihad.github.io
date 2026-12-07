@@ -101,12 +101,30 @@
   requestAnimationFrame(() => setTimeout(() => document.body.classList.add("loaded"), 100));
 
   if (hoverable) {
+    // Photo drifts toward the cursor, but never more than MAX_X / MAX_Y px from home.
     const img = $("#heroPhoto");
+    const MAX_X = 40, MAX_Y = 30;
+    const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+    let tx = 0, ty = 0, cx = 0, cy = 0, rx = 0, ry = 0, crx = 0, cry = 0, running = false;
+    img.style.transition = "none";
+    const step = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      crx += (rx - crx) * 0.08; cry += (ry - cry) * 0.08;
+      img.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) rotateY(${(-22 + cry).toFixed(2)}deg) rotateX(${(4 + crx).toFixed(2)}deg)`;
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) + Math.abs(rx - crx) + Math.abs(ry - cry) > 0.05) requestAnimationFrame(step);
+      else running = false;
+    };
+    const kick = () => { if (!running) { running = true; requestAnimationFrame(step); } };
     $("#hero").addEventListener("mousemove", (e) => {
-      const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-      img.style.transform = `rotateY(${-22 + x * 24}deg) rotateX(${4 - y * 14}deg)`;
+      const r = $("#heroPhotoWrap").getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      tx = clamp(dx * 0.1, MAX_X);
+      ty = clamp(dy * 0.1, MAX_Y);
+      ry = clamp(dx * 0.02, 12);
+      rx = clamp(-dy * 0.015, 8);
+      kick();
     });
-    $("#hero").addEventListener("mouseleave", () => (img.style.transform = ""));
+    $("#hero").addEventListener("mouseleave", () => { tx = ty = rx = ry = 0; kick(); });
   }
 
   /* ---------- hero background clip ---------- */
