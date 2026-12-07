@@ -19,15 +19,15 @@ const PROFILE = {
   about:
     "Motion designer with 3 years of experience in digital design, video and animation, now working freelance with founders and startups. I produce SaaS launch videos, motion ads and product explainers with Adobe After Effects and an AI-assisted workflow that keeps turnaround fast and pricing startup-friendly.",
 
-  // Klien freelance (ditunjuk dalam About)
-  clients: ["OpenKom", "Revois", "DecoyPhrase", "StudyLah", "Simplifi", "Subs Compiler"],
+  // Klien freelance (ditunjuk dalam About). Kosong = tak ditunjuk.
+  clients: [],
 
   // Ikon outline (biasa) dan berwarna (bila hover)
   tools: [
-    { name: "After Effects", icon: "assets/tools/ae.webp", hover: "assets/tools/ae-c.webp" },
-    { name: "Premiere Pro", icon: "assets/tools/pr.webp", hover: "assets/tools/pr-c.webp" },
-    { name: "Photoshop", icon: "assets/tools/ps.webp", hover: "assets/tools/ps-c.webp" },
-    { name: "Illustrator", icon: "assets/tools/ai.webp", hover: "assets/tools/ai-c.webp" },
+    { name: "After Effects", icon: "assets/tools/ae.webp", hover: "assets/tools/ae-c.webp", bg: "#00005b" },
+    { name: "Premiere Pro", icon: "assets/tools/pr.webp", hover: "assets/tools/pr-c.webp", bg: "#00005b" },
+    { name: "Photoshop", icon: "assets/tools/ps.webp", hover: "assets/tools/ps-c.webp", bg: "#001e36" },
+    { name: "Illustrator", icon: "assets/tools/ai.webp", hover: "assets/tools/ai-c.webp", bg: "#330000" },
     { name: "Blender", icon: "assets/tools/blender.webp", hover: "assets/tools/blender-c.webp" },
     { name: "DaVinci Resolve", icon: "assets/tools/davinci.webp", hover: "assets/tools/davinci-c.webp" },
   ],

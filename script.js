@@ -31,7 +31,7 @@
   $("#aboutHi").textContent = `Hi! I'm ${P.fullName}`;
   $("#aboutText").textContent = P.about;
   $("#tools").innerHTML = P.tools
-    .map((t) => `<div class="tool" data-name="${esc(t.name)}"><img src="${esc(t.icon)}" alt="${esc(t.name)}"><img class="c" src="${esc(t.hover)}" alt="" loading="lazy"></div>`)
+    .map((t) => `<div class="tool" data-name="${esc(t.name)}"${t.bg ? ` style="--tbg:${esc(t.bg)}"` : ""}><img src="${esc(t.icon)}" alt="${esc(t.name)}"><img class="c" src="${esc(t.hover)}" alt="" loading="lazy"></div>`)
     .join("");
   if (P.clients && P.clients.length)
     $("#clients").innerHTML = `<b>Recent clients</b>${P.clients.map((c) => `<span>${esc(c)}</span>`).join("")}`;
