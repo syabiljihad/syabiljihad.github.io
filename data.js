@@ -7,40 +7,32 @@ const PROFILE = {
   lastName: "Jihad",
   fullName: "Muhammad Syabil Jihad",
   initials: "S.J",
-  roles: ["Graphic Designer", "Video Editor", "Motion Designer", "3D Artist"],
-  location: "Malaysia",
-  timezone: "Asia/Kuala_Lumpur",
-  available: true, // tunjuk "Available for work"
+  title: "Graphic Designer / Content Creator",
 
   heroPhoto: "assets/hero.webp",
   profilePhoto: "assets/profile.webp",
   // Letak CV dalam assets/ (cth: "assets/resume.pdf") untuk tunjuk butang Download CV.
   resume: "",
 
-  intro:
-    "Graphic designer & content creator crafting scroll-stopping videos, motion graphics and brand visuals.",
-  about: [
-    "I am currently working as a Graphic Designer/Content Creator at Fresco Cocoa Supply PLT, where I design and develop high-quality visual content, including informative videos, event posters, and social media posts.",
-    "I create and edit daily video content for social media platforms, enhancing engagement with visually appealing and on-brand storytelling.",
-  ],
+  about:
+    "I am currently working as a Graphic Designer/Content Creator at Fresco Cocoa Supply PLT, where I design and develop high-quality visual content, including informative videos, event posters, and social media posts. I create and edit daily video content for social media platforms, enhancing engagement with visually appealing and on-brand storytelling.",
 
+  // Ikon outline (biasa) dan berwarna (bila hover)
   tools: [
-    { short: "Ps", name: "Photoshop", color: "#31a8ff" },
-    { short: "Ai", name: "Illustrator", color: "#ff9a00" },
-    { short: "Pr", name: "Premiere Pro", color: "#9999ff" },
-    { short: "Ae", name: "After Effects", color: "#9999ff" },
-    { short: "Bl", name: "Blender", color: "#f5792a" },
-    { short: "Dv", name: "DaVinci Resolve", color: "#e0c341" },
+    { name: "Photoshop", icon: "assets/tools/ps.webp", hover: "assets/tools/ps-c.webp" },
+    { name: "Illustrator", icon: "assets/tools/ai.webp", hover: "assets/tools/ai-c.webp" },
+    { name: "Premiere Pro", icon: "assets/tools/pr.webp", hover: "assets/tools/pr-c.webp" },
+    { name: "After Effects", icon: "assets/tools/ae.webp", hover: "assets/tools/ae-c.webp" },
+    { name: "Blender", icon: "assets/tools/blender.webp", hover: "assets/tools/blender-c.webp" },
+    { name: "DaVinci Resolve", icon: "assets/tools/davinci.webp", hover: "assets/tools/davinci-c.webp" },
   ],
-
-  services: ["Video Editing", "Motion Graphics", "VFX / Compositing", "3D", "Brand Identity", "Social Media Design"],
 
   experience: [
     {
       company: "Fresco Cocoa Supply PLT",
       role: "Graphic Designer (Sales & Marketing Department)",
-      start: "Sep 2025",
-      end: "Present",
+      start: ["September", "2025"],
+      end: ["Present", ""],
       logo: "assets/logos/fresco.webp",
       points: [
         "Produced daily multimedia content (graphics & short-form videos) for TikTok, Facebook, Instagram and YouTube to strengthen brand visibility and audience engagement.",
@@ -52,8 +44,8 @@ const PROFILE = {
     {
       company: "Menara Media Dot My PLT",
       role: "Young Executive Content Creative",
-      start: "Nov 2023",
-      end: "Aug 2025",
+      start: ["November", "2023"],
+      end: ["August", "2025"],
       logo: "assets/logos/menara.webp",
       points: [
         "Design and develop high-quality visual content such as informative videos, event posters, social media posts.",
@@ -64,8 +56,8 @@ const PROFILE = {
     {
       company: "YADIM (Yayasan Dakwah Islamiah Malaysia)",
       role: "Internship in Media Department",
-      start: "Jan 2023",
-      end: "Mar 2023",
+      start: ["January", "2023"],
+      end: ["March", "2023"],
       logo: "assets/logos/yadim.webp",
       points: [
         "Update news on YADIM website and social media daily.",
@@ -78,7 +70,6 @@ const PROFILE = {
   contact: {
     email: "muhdsyabil391@gmail.com",
     phone: "+60183538078",
-    whatsapp: "60183538078", // nombor tanpa + untuk link WhatsApp
-    socials: [{ label: "Linktree", url: "https://linktr.ee/muhdsyabil391" }],
+    socials: "https://linktr.ee/muhdsyabil391",
   },
 };

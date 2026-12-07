@@ -3,202 +3,109 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Syabil Jihad — Graphic Designer & Video Editor</title>
-  <meta name="description" content="Portfolio of Muhammad Syabil Jihad — graphic designer, video editor, motion designer and 3D artist based in Malaysia." />
-  <meta property="og:title" content="Muhammad Syabil Jihad — Portfolio" />
-  <meta property="og:description" content="Video editing, motion graphics, VFX, 3D and brand identity." />
+  <title>Muhammad Syabil Jihad | Portfolio</title>
+  <meta name="description" content="Portfolio of Muhammad Syabil Jihad, Graphic Designer / Content Creator from Malaysia. Video editing, VFX, video animation, 3D, branding and design." />
+  <meta property="og:title" content="Muhammad Syabil Jihad | Portfolio" />
   <meta property="og:image" content="assets/hero.webp" />
-  <meta name="theme-color" content="#050505" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23050505'/><text x='50%' y='56%' font-family='Arial Black,Arial' font-weight='900' font-size='26' fill='%23d4ff3a' text-anchor='middle' dominant-baseline='middle'>S.J</text></svg>" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='black'/><text x='50%' y='54%' font-family='Arial Black,Arial' font-weight='900' font-size='24' fill='white' text-anchor='middle' dominant-baseline='middle'>S.J</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="is-loading">
-  <!-- PRELOADER -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-inner">
-      <span class="loader-logo">S.J</span>
-      <span class="loader-count" id="loaderCount">0</span>
-    </div>
-    <div class="loader-bar"><span id="loaderBar"></span></div>
-  </div>
-
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
-  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
-  <!-- NAV -->
+<body>
   <header class="nav" id="nav">
-    <a href="#top" class="logo" data-cursor="hover">S<span>.</span>J</a>
+    <a href="#top" class="logo">S.J</a>
     <nav class="nav-links" id="navLinks">
-      <a href="#about" data-cursor="hover"><i>01</i>About</a>
-      <a href="#experience" data-cursor="hover"><i>02</i>Experience</a>
-      <a href="#works" data-cursor="hover"><i>03</i>Works</a>
-      <a href="#contact" data-cursor="hover"><i>04</i>Contact</a>
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#contact">Contact</a>
+      <a id="navSocials" target="_blank" rel="noopener">Socials</a>
     </nav>
-    <a href="#contact" class="nav-cta" data-cursor="hover"><span class="pulse"></span>Let's talk</a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero" id="hero">
-      <div class="hero-meta">
-        <span id="heroAvail" class="tag"><span class="pulse"></span>Available for work</span>
-        <span class="mono" id="heroLocation"></span>
-      </div>
-
-      <h1 class="hero-title" id="heroTitle" aria-label="">
-        <span class="line"><span class="word outline" id="heroFirst"></span></span>
-        <span class="line"><span class="word outline" id="heroLast"></span></span>
+      <h1 class="hero-name" id="heroName">
+        <span class="line"><span id="heroFirst"></span></span>
+        <span class="line"><span id="heroLast"></span></span>
       </h1>
-
-      <div class="hero-card" id="heroCard" data-cursor="hover">
-        <div class="hero-card-inner" id="heroCardInner">
-          <img id="heroPhoto" alt="" />
-          <div class="hero-card-shine"></div>
-        </div>
-      </div>
-
-      <div class="hero-bottom">
-        <p class="hero-intro" id="heroIntro"></p>
-        <div class="hero-role mono">
-          <span>I'm a</span>
-          <span class="role-rotator" id="roleRotator"></span>
-        </div>
-        <a href="#works" class="scroll-hint mono" data-cursor="hover">
-          <span class="scroll-line"></span>Scroll to explore
-        </a>
-      </div>
+      <figure class="hero-photo" id="heroPhotoWrap">
+        <img id="heroPhoto" alt="" />
+      </figure>
+      <p class="hero-title" id="heroTitle"></p>
     </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marquee"></div>
-    </div>
 
     <!-- ABOUT -->
     <section class="section about" id="about">
-      <div class="section-head">
-        <span class="mono section-num">(01)</span>
-        <h2 class="section-title split">About Me</h2>
-      </div>
       <div class="about-grid">
-        <div class="about-photo reveal" data-cursor="hover">
+        <div class="about-photo fade">
           <img id="profilePhoto" alt="" loading="lazy" />
-          <span class="about-photo-tag mono" id="aboutName"></span>
         </div>
-        <div class="about-body">
-          <p class="about-lead reveal" id="aboutLead"></p>
-          <div id="aboutText" class="about-text reveal"></div>
-          <div class="stats" id="stats"></div>
-          <h3 class="mono small-title reveal">Toolkit</h3>
-          <div class="tools reveal" id="tools"></div>
-          <div class="about-cta reveal">
-            <a href="#works" class="btn btn-solid magnetic" data-cursor="hover"><span>See my work</span></a>
-            <a id="resumeBtn" class="btn btn-ghost magnetic" data-cursor="hover" download><span>Download CV</span></a>
-          </div>
+        <div>
+          <h2 class="glow fade">About Me</h2>
+          <h3 class="about-hi fade" id="aboutHi"></h3>
+          <p class="about-text fade" id="aboutText"></p>
+          <div class="tools fade" id="tools"></div>
+          <a id="resumeBtn" class="btn fade" download>Download CV</a>
         </div>
       </div>
     </section>
 
     <!-- EXPERIENCE -->
     <section class="section experience" id="experience">
-      <div class="section-head">
-        <span class="mono section-num">(02)</span>
-        <h2 class="section-title split">Experience</h2>
-      </div>
+      <h2 class="glow center fade">Experience</h2>
       <div class="exp-list" id="expList"></div>
-    </section>
-
-    <!-- REEL BAND -->
-    <section class="reel" id="reel" aria-label="Motion reel">
-      <video class="reel-video" id="reelVideo" muted loop playsinline preload="none"></video>
-      <div class="reel-overlay"></div>
-      <div class="reel-text">
-        <span>Motion</span><span class="outline">Design</span><span>Story</span>
-      </div>
     </section>
 
     <!-- WORKS -->
     <section class="section works" id="works">
-      <div class="section-head">
-        <span class="mono section-num">(03)</span>
-        <h2 class="section-title split">Creative Works</h2>
-      </div>
-      <div class="filters" id="filters" role="tablist"></div>
-      <div class="works-grid" id="worksGrid"></div>
+      <h2 class="glow center fade">Creative Works</h2>
+      <div class="tiles" id="tiles"></div>
     </section>
 
     <!-- CONTACT -->
     <section class="section contact" id="contact">
-      <div class="section-head">
-        <span class="mono section-num">(04)</span>
-        <span class="mono">Have a project or a role in mind?</span>
-      </div>
-      <a class="contact-big" id="contactBig" data-cursor="hover" data-cursor-label="Email">
-        <span class="line"><span>Let's work</span></span>
-        <span class="line"><span class="outline">together</span><span class="arrow">↗</span></span>
-      </a>
-      <div class="contact-grid">
-        <div class="contact-info">
-          <div class="contact-row">
-            <span class="mono">Email</span>
-            <button class="copy" id="copyEmail" data-cursor="hover"><span id="emailText"></span><em class="mono" id="copyLabel">Copy</em></button>
-          </div>
-          <div class="contact-row">
-            <span class="mono">Phone / WhatsApp</span>
-            <a id="phoneLink" data-cursor="hover"></a>
-          </div>
-          <div class="contact-row">
-            <span class="mono">Socials</span>
-            <div id="socials" class="socials"></div>
-          </div>
-          <div class="contact-row">
-            <span class="mono">Local time</span>
-            <span id="localTime"></span>
-          </div>
-        </div>
-        <form class="contact-form" id="contactForm">
-          <div class="field"><input id="fName" required placeholder=" " /><label for="fName">Your name *</label></div>
-          <div class="field"><input id="fCompany" placeholder=" " /><label for="fCompany">Company</label></div>
-          <div class="field"><textarea id="fMsg" required rows="4" placeholder=" "></textarea><label for="fMsg">Message *</label></div>
-          <button class="btn btn-solid magnetic" type="submit" data-cursor="hover"><span>Send message ↗</span></button>
-          <p class="form-note mono">Opens your email app with the message ready to send.</p>
-        </form>
+      <h2 class="glow center fade">Contact Me</h2>
+      <form class="form fade" id="contactForm">
+        <label>First name<input id="fFirst" placeholder="First name" /></label>
+        <label>Last name<input id="fLast" placeholder="Last name" /></label>
+        <label>Email *<input id="fEmail" type="email" required placeholder="Email" /></label>
+        <label>Phone<input id="fPhone" type="tel" placeholder="Phone" /></label>
+        <label class="full">Message *<textarea id="fMsg" required rows="5" placeholder="Message"></textarea></label>
+        <button class="btn btn-white" type="submit">Submit</button>
+      </form>
+      <div class="contact-links fade">
+        <a id="emailLink"></a>
+        <a id="phoneLink"></a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span class="mono">© <span id="year"></span> <span id="footName"></span></span>
-    <span class="mono">Designed & built with care</span>
-    <a href="#top" class="mono" data-cursor="hover">Back to top ↑</a>
+    <span>© <span id="year"></span> <span id="footName"></span></span>
+    <a href="#top">Back to top</a>
   </footer>
 
-  <!-- COLLECTION OVERLAY -->
+  <!-- CATEGORY PANEL -->
   <div class="panel" id="panel" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="panel-head">
-      <div>
-        <span class="mono" id="panelCat"></span>
-        <h3 id="panelTitle"></h3>
-        <p id="panelDesc"></p>
-      </div>
-      <button class="close" id="panelClose" aria-label="Close" data-cursor="hover">✕</button>
+    <div class="panel-bar">
+      <h3 class="glow" id="panelTitle"></h3>
+      <button class="close" id="panelClose" aria-label="Close">✕</button>
     </div>
-    <div class="masonry" id="panelGrid"></div>
+    <div id="panelBody"></div>
   </div>
 
   <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
-    <button class="close" id="lbClose" aria-label="Close" data-cursor="hover">✕</button>
-    <button class="lb-nav prev" id="lbPrev" aria-label="Previous" data-cursor="hover">←</button>
+    <button class="close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous">‹</button>
     <div class="lb-stage" id="lbStage"></div>
-    <button class="lb-nav next" id="lbNext" aria-label="Next" data-cursor="hover">→</button>
-    <span class="lb-count mono" id="lbCount"></span>
+    <button class="lb-nav next" id="lbNext" aria-label="Next">›</button>
+    <span class="lb-count" id="lbCount"></span>
   </div>
 
   <script src="data.js"></script>

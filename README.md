@@ -1,6 +1,6 @@
 # Portfolio — Muhammad Syabil Jihad
 
-Website portfolio peribadi: tema gelap sinematik, animasi scroll, kursor khas, galeri video & gambar dengan lightbox. Statik sepenuhnya (HTML/CSS/JS), tiada build.
+Website portfolio peribadi berdasarkan gaya laman Wix asal: hitam-putih, tajuk bercahaya, galeri video & gambar dengan lightbox. Statik sepenuhnya (HTML/CSS/JS), tiada build.
 
 ## Cara edit
 | Fail | Isi |
