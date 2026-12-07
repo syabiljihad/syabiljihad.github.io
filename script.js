@@ -23,8 +23,7 @@
   $("#heroPhoto").src = P.heroPhoto;
   $("#heroPhoto").alt = P.fullName;
   $("#heroTitle").textContent = P.title;
-  const now = P.experience.find((e) => /present/i.test(e.end[0]));
-  if (now) $("#heroNow").innerHTML = `Currently at <b>${esc(now.company)}</b>`;
+  if (P.currently) $("#heroNow").innerHTML = `Currently <b>${esc(P.currently.replace(/^currently\s*/i, ""))}</b>`;
   $("#navSocials").href = P.contact.socials;
 
   $("#profilePhoto").src = P.profilePhoto;
@@ -33,6 +32,16 @@
   $("#aboutText").textContent = P.about;
   $("#tools").innerHTML = P.tools
     .map((t) => `<div class="tool" data-name="${esc(t.name)}"><img src="${esc(t.icon)}" alt="${esc(t.name)}"><img class="c" src="${esc(t.hover)}" alt="" loading="lazy"></div>`)
+    .join("");
+  if (P.clients && P.clients.length)
+    $("#clients").innerHTML = `<b>Recent clients</b>${P.clients.map((c) => `<span>${esc(c)}</span>`).join("")}`;
+  else $("#clients").remove();
+  const extra = [];
+  if (P.otherSkills) extra.push(`<b>Also:</b> ${P.otherSkills.map(esc).join(" · ")}`);
+  if (P.languages) extra.push(`<b>Languages:</b> ${P.languages.map(esc).join(", ")}`);
+  $("#skillsExtra").innerHTML = extra.join("<br>");
+  $("#eduList").innerHTML = (P.education || [])
+    .map((e) => `<article class="edu fade"><span class="pill">${esc(e.years)}</span><h3>${esc(e.title)}</h3><p>${esc(e.school)}</p>${e.note ? `<p class="cgpa">${esc(e.note.replace(/[\d.]+/, "")).trim()}<b>${esc((e.note.match(/[\d.]+/) || [""])[0])}</b></p>` : ""}</article>`)
     .join("");
   if (P.resume) $("#resumeBtn").href = P.resume; else $("#resumeBtn").remove();
 
@@ -46,10 +55,12 @@
         </div>
         <div class="exp-body">
           <h3>${esc(e.company)}</h3>
-          <p class="exp-role">${esc(e.role)}</p>
+          <p class="exp-role">${esc(e.role)}${e.place ? ` <span class="exp-place">· ${esc(e.place)}</span>` : ""}</p>
           <ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
         </div>
-        <div class="exp-logo ${/yadim/i.test(e.logo) ? "wide" : ""}"><img src="${esc(e.logo)}" alt="${esc(e.company)}" loading="lazy"></div>
+        ${e.logo
+          ? `<div class="exp-logo ${/yadim/i.test(e.logo) ? "wide" : ""}"><img src="${esc(e.logo)}" alt="${esc(e.company)}" loading="lazy"></div>`
+          : `<div class="exp-logo mark" aria-hidden="true">${esc(P.initials)}</div>`}
       </article>`
     )
     .join("");
@@ -73,7 +84,8 @@
   $("#emailLink").textContent = C.email;
   $("#emailLink").href = `mailto:${C.email}`;
   $("#phoneLink").textContent = C.phone;
-  $("#phoneLink").href = `tel:${C.phone}`;
+  $("#phoneLink").href = `tel:${C.phone.replace(/[^\d+]/g, "")}`;
+  $("#locationText").textContent = P.location || "";
   $("#year").textContent = new Date().getFullYear();
   $("#footName").textContent = P.fullName;
 
@@ -153,21 +165,53 @@
     $(`#strip${r + 1}`).innerHTML = html + html; // doubled so it never runs out
   });
   const strip = $("#strip"), s1 = $("#strip1"), s2 = $("#strip2");
-  let drift = 0, lastT = 0;
+  const mod = (a, n) => ((a % n) + n) % n;
+  // d1/d2: extra offset per row from dragging; v1/v2: fling speed after release
+  let drift = 0, lastT = 0, d1 = 0, d2 = 0, v1 = 0, v2 = 0;
   const moveStrip = (t) => {
     const r = strip.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) {
-      if (!reduce) drift += (t - lastT) * 0.012; // slow idle drift
+      if (!reduce && !drag) drift += (t - lastT) * 0.012; // slow idle drift
+      if (!drag) { d1 += v1; d2 += v2; v1 *= 0.94; v2 *= 0.94; }
       const half1 = s1.scrollWidth / 2, half2 = s2.scrollWidth / 2;
       const base = scrollY * 0.35 + drift;
-      s1.style.transform = `translateX(${-(base % half1)}px)`;
-      s2.style.transform = `translateX(${-half2 + (base % half2)}px)`;
+      s1.style.transform = `translateX(${-mod(base + d1, half1)}px)`;
+      s2.style.transform = `translateX(${-half2 + mod(base + d2, half2)}px)`;
     }
     lastT = t;
     requestAnimationFrame(moveStrip);
   };
   requestAnimationFrame((t) => { lastT = t; moveStrip(t); });
+
+  // drag / swipe sideways
+  let drag = null, moved = 0;
+  strip.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    const row = e.target.closest(".strip-row");
+    if (!row) return;
+    drag = { row: row === s1 ? 1 : 2, x: e.clientX, y: e.clientY, id: e.pointerId, axis: null };
+    moved = 0; v1 = v2 = 0;
+  });
+  addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.axis) {
+      if (Math.abs(dx) < 4 && Math.abs(e.clientY - drag.y) < 4) return;
+      drag.axis = Math.abs(dx) > Math.abs(e.clientY - drag.y) ? "x" : "y";
+      if (drag.axis === "y") { drag = null; return; } // let the page scroll
+      strip.classList.add("dragging");
+      try { strip.setPointerCapture(e.pointerId); } catch {}
+    }
+    drag.x = e.clientX;
+    moved += Math.abs(dx);
+    if (drag.row === 1) { d1 -= dx; v1 = -dx; } else { d2 += dx; v2 = dx; }
+  });
+  const endDrag = () => { if (drag) { drag = null; strip.classList.remove("dragging"); } };
+  addEventListener("pointerup", endDrag);
+  addEventListener("pointercancel", endDrag);
+  strip.addEventListener("dragstart", (e) => e.preventDefault());
   strip.addEventListener("click", (e) => {
+    if (moved > 6) { moved = 0; return; } // it was a drag, not a click
     const f = e.target.closest(".strip-item");
     if (!f) return;
     const w = WORKS[+f.dataset.w];

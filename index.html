@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=202612070811" />
 </head>
 <body>
   <header class="nav" id="nav">
@@ -20,7 +20,7 @@
       <a href="#about">About</a>
       <a href="#works">Works</a>
       <a href="#contact">Contact</a>
-      <a id="navSocials" target="_blank" rel="noopener">Socials</a>
+      <a id="navSocials" class="nav-ext" target="_blank" rel="noopener">Socials <span aria-hidden="true">↗</span></a>
     </nav>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
   </header>
@@ -58,7 +58,9 @@
           <h2 class="glow fade">About Me</h2>
           <h3 class="about-hi fade" id="aboutHi"></h3>
           <p class="about-text fade" id="aboutText"></p>
+          <p class="clients fade" id="clients"></p>
           <div class="tools fade" id="tools"></div>
+          <p class="skills-extra fade" id="skillsExtra"></p>
           <a id="resumeBtn" class="btn fade" download>Download CV</a>
         </div>
       </div>
@@ -68,6 +70,12 @@
     <section class="section experience" id="experience">
       <h2 class="glow center fade">Experience</h2>
       <div class="exp-list" id="expList"></div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section education" id="education">
+      <h2 class="glow center fade">Education</h2>
+      <div class="edu-list" id="eduList"></div>
     </section>
 
     <!-- WORKS -->
@@ -90,6 +98,7 @@
       <div class="contact-links fade">
         <a id="emailLink"></a>
         <a id="phoneLink"></a>
+        <span id="locationText"></span>
       </div>
     </section>
   </main>
@@ -120,8 +129,8 @@
     <span class="lb-count" id="lbCount"></span>
   </div>
 
-  <script src="data.js"></script>
-  <script src="works.js"></script>
-  <script src="script.js"></script>
+  <script src="data.js?v=202612070811"></script>
+  <script src="works.js?v=202612070811"></script>
+  <script src="script.js?v=202612070811"></script>
 </body>
 </html>
