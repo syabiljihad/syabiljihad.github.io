@@ -90,15 +90,6 @@ const WORKS = [
    },
    {
     "type": "vimeo",
-    "title": "2commai",
-    "thumb": "assets/vimeo/1253489671.webp",
-    "w": 960,
-    "h": 540,
-    "vimeo": "1253489671",
-    "strip": false
-   },
-   {
-    "type": "vimeo",
     "title": "Bevel",
     "thumb": "assets/vimeo/1253489670.webp",
     "w": 960,
