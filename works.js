@@ -41,15 +41,6 @@ const WORKS = [
    },
    {
     "type": "vimeo",
-    "title": "FuseAI",
-    "thumb": "assets/vimeo/1253476320.webp",
-    "w": 960,
-    "h": 540,
-    "vimeo": "1253476320",
-    "strip": false
-   },
-   {
-    "type": "vimeo",
     "title": "Billowww",
     "thumb": "assets/vimeo/1253476321.webp",
     "w": 960,
@@ -80,14 +71,6 @@ const WORKS = [
     "w": 960,
     "h": 540,
     "vimeo": "1253476370"
-   },
-   {
-    "type": "vimeo",
-    "title": "Scena",
-    "thumb": "assets/vimeo/1253476367.webp",
-    "w": 960,
-    "h": 540,
-    "vimeo": "1253476367"
    },
    {
     "type": "vimeo",
