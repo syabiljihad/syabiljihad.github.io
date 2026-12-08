@@ -85,6 +85,102 @@ const WORKS = [
     "w": 960,
     "h": 540,
     "vimeo": "1253476367"
+   },
+   {
+    "type": "vimeo",
+    "title": "EasyAI",
+    "thumb": "assets/vimeo/1253489673.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489673"
+   },
+   {
+    "type": "vimeo",
+    "title": "DecoyPhrase",
+    "thumb": "assets/vimeo/1253489672.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489672"
+   },
+   {
+    "type": "vimeo",
+    "title": "2commai",
+    "thumb": "assets/vimeo/1253489671.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489671"
+   },
+   {
+    "type": "vimeo",
+    "title": "Bevel",
+    "thumb": "assets/vimeo/1253489670.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489670"
+   },
+   {
+    "type": "vimeo",
+    "title": "Kutip",
+    "thumb": "assets/vimeo/1253489734.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489734"
+   },
+   {
+    "type": "vimeo",
+    "title": "Letsfindgame",
+    "thumb": "assets/vimeo/1253489743.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489743"
+   },
+   {
+    "type": "vimeo",
+    "title": "Manasik",
+    "thumb": "assets/vimeo/1253489774.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489774"
+   },
+   {
+    "type": "vimeo",
+    "title": "NeuraFlow",
+    "thumb": "assets/vimeo/1253489816.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489816"
+   },
+   {
+    "type": "vimeo",
+    "title": "OpenBid",
+    "thumb": "assets/vimeo/1253489833.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489833"
+   },
+   {
+    "type": "vimeo",
+    "title": "TabStickers",
+    "thumb": "assets/vimeo/1253489837.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489837"
+   },
+   {
+    "type": "vimeo",
+    "title": "Threadsly",
+    "thumb": "assets/vimeo/1253489843.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489843"
+   },
+   {
+    "type": "vimeo",
+    "title": "Viral App",
+    "thumb": "assets/vimeo/1253489883.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253489883"
    }
   ]
  },
