@@ -98,14 +98,6 @@ const WORKS = [
    },
    {
     "type": "vimeo",
-    "title": "Kutip",
-    "thumb": "assets/vimeo/1253489734.webp",
-    "w": 960,
-    "h": 540,
-    "vimeo": "1253489734"
-   },
-   {
-    "type": "vimeo",
     "title": "Letsfindgame",
     "thumb": "assets/vimeo/1253489743.webp",
     "w": 960,
