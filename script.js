@@ -301,30 +301,38 @@
     document.body.classList.add("lock");
     $("#panelClose").focus({ preventScroll: true });
   }
-  // Row-order masonry: items keep their order left-to-right, top-first,
-  // each one dropped into the shortest column so the tops stay filled.
-  let masonryCols = 0;
-  function layoutMasonry(force = true) {
-    const width = body.clientWidth || innerWidth;
-    const n = width < 520 ? 2 : Math.max(2, Math.min(4, Math.floor((width + 13) / (240 + 13))));
-    if (!force && n === masonryCols) return;
-    masonryCols = n;
+  // Justified rows: items keep their order left-to-right, every full row
+  // stretches edge to edge at one height, and the last row sits on the left.
+  let lastW = 0;
+  function layoutMasonry() {
+    const first = $(".masonry", body);
+    const width = Math.floor(first ? first.clientWidth : innerWidth) - 1;
+    lastW = width;
+    const gap = 13;
+    const target = width < 520 ? 150 : width < 900 ? 210 : 270;
     $$(".masonry", body).forEach((m) => {
       const items = [...m.querySelectorAll(".m-item")].sort((x, y) => x.dataset.k - y.dataset.k);
-      const cols = Array.from({ length: n }, () => Object.assign(document.createElement("div"), { className: "m-col" }));
-      const h = new Array(n).fill(0);
+      const ar = (it) => { const img = it.querySelector("img"); return (+img.getAttribute("width") || 1) / (+img.getAttribute("height") || 1); };
+      const rows = [];
+      let row = [], sum = 0, lastH = 0;
+      const flush = (full) => {
+        const h = full ? (width - gap * (row.length - 1)) / sum : Math.min(target, lastH || target);
+        lastH = h;
+        const r = document.createElement("div");
+        r.className = "m-row";
+        row.forEach((it) => { it.style.width = `${(ar(it) * h).toFixed(2)}px`; it.style.height = `${h.toFixed(2)}px`; r.appendChild(it); });
+        rows.push(r);
+        row = []; sum = 0;
+      };
       items.forEach((it) => {
-        const img = it.querySelector("img");
-        const r = (+img.getAttribute("height") || 1) / (+img.getAttribute("width") || 1);
-        const min = Math.min(...h);
-        const c = h.findIndex((x) => x <= min + 0.08); // near-equal columns: fill left first
-        cols[c].appendChild(it);
-        h[c] += r;
+        row.push(it); sum += ar(it);
+        if (sum * target + gap * (row.length - 1) >= width) flush(true);
       });
-      m.replaceChildren(...cols);
+      if (row.length) flush(false);
+      m.replaceChildren(...rows);
     });
   }
-  addEventListener("resize", () => { if (panel.classList.contains("open")) layoutMasonry(false); });
+  addEventListener("resize", () => { if (panel.classList.contains("open") && Math.abs(body.clientWidth - lastW) > 40) layoutMasonry(); });
   function closePanel() {
     panel.classList.remove("open");
     panel.setAttribute("aria-hidden", "true");
