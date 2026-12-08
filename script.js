@@ -151,12 +151,20 @@
   }
 
   /* ---------- filmstrip of real work ---------- */
-  const picks = [];
-  WORKS.forEach((w) => w.items.forEach((it, k) => { if (it.type !== "loop" && k < 3) picks.push({ w, it }); }));
-  // interleave collections so neighbours differ
-  picks.sort((a, b) => a.w.items.indexOf(a.it) - b.w.items.indexOf(b.it));
-  const half = Math.ceil(picks.length / 2);
-  const rows = [picks.slice(0, half), picks.slice(half)];
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pool = (test) => WORKS.flatMap((w) => w.items.filter((it) => it.strip !== false && test(it)).map((it) => ({ w, it })));
+  // top row: moving work, weighted towards motion design, animation, 3D and video editing
+  const VIDEO_MIX = { motion: 8, animation: 5, "3d": 3, video: 5, vfx: 2 };
+  const vidBuckets = Object.entries(VIDEO_MIX).map(([cat, n]) =>
+    shuffle(pool((it) => it.type === "video" || it.type === "vimeo").filter(({ w }) => w.category === cat)).slice(0, n));
+  // spread each category evenly along the row so neighbours differ
+  const topRow = vidBuckets
+    .flatMap((b, c) => b.map((x, j) => ({ x, pos: (j + 0.5) / b.length + c * 0.013 })))
+    .sort((a, b) => a.pos - b.pos)
+    .map((o) => o.x);
+  // bottom row: stills, in random order every visit
+  const bottomRow = shuffle(pool((it) => it.type === "img")).slice(0, 22);
+  const rows = [topRow, bottomRow];
   rows.forEach((row, r) => {
     const html = row
       .map(({ w, it }) => {

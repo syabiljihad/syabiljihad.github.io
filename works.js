@@ -1,6 +1,7 @@
 /* =========================================================
    SENARAI KERJA (WORKS) — dijana daripada laman Wix asal.
    Setiap koleksi: title, subtitle, category, description,
+   strip: false pada item = jangan tunjuk dalam filmstrip (cth thumbnail gelap).
    cover (nombor item untuk gambar muka depan, bermula 0), items.
    Item jenis "video" dimainkan dari pelayan video Wix; jenis "vimeo" dari Vimeo (id video).
    category: motion | video | vfx | animation | 3d | branding | design
@@ -44,7 +45,8 @@ const WORKS = [
     "thumb": "assets/vimeo/1253476320.webp",
     "w": 960,
     "h": 540,
-    "vimeo": "1253476320"
+    "vimeo": "1253476320",
+    "strip": false
    },
    {
     "type": "vimeo",
@@ -52,7 +54,8 @@ const WORKS = [
     "thumb": "assets/vimeo/1253476321.webp",
     "w": 960,
     "h": 540,
-    "vimeo": "1253476321"
+    "vimeo": "1253476321",
+    "strip": false
    },
    {
     "type": "vimeo",
@@ -108,7 +111,8 @@ const WORKS = [
     "thumb": "assets/vimeo/1253489671.webp",
     "w": 960,
     "h": 540,
-    "vimeo": "1253489671"
+    "vimeo": "1253489671",
+    "strip": false
    },
    {
     "type": "vimeo",
@@ -180,7 +184,8 @@ const WORKS = [
     "thumb": "assets/vimeo/1253489883.webp",
     "w": 960,
     "h": 540,
-    "vimeo": "1253489883"
+    "vimeo": "1253489883",
+    "strip": false
    }
   ]
  },
