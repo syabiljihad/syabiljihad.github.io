@@ -21,4 +21,4 @@ Buka http://localhost:8000
 
 ## Live
 GitHub → **Settings → Pages** → Deploy from a branch → `main` / `(root)`.
-URL: https://syabilmotion.github.io/portfolio/
+URL: https://syabiljihad.github.io/
