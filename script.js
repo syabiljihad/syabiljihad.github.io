@@ -8,6 +8,7 @@
 
   // Creative Works tiles. "preview" plays on hover: a Wix video id, a local mp4, or an image.
   const TILES = [
+    { cat: "motion", label: "Motion Design", wide: true, preview: { vimeo: "1253476319" } },
     { cat: "video", label: "Video Editing", preview: { video: "e6c19d_0d5f1597a22745c6b77cc5766073137f" } },
     { cat: "design", label: "Designs", preview: { img: "assets/img/samudera-2/01-t.webp" } },
     { cat: "vfx", label: "VFX/<br>Compositing", preview: { video: "e6c19d_1c4f2ac75324496297f1f5c0ba0b466e" } },
@@ -71,12 +72,14 @@
       const cols = WORKS.filter((w) => w.category === t.cat);
       const n = cols.reduce((a, w) => a + w.items.length, 0);
       const pv = t.preview;
-      const bg = pv.img
+      const bg = pv.vimeo
+        ? `<div class="tile-bg tile-vimeo" data-vimeo="${esc(pv.vimeo)}" style="background-image:url(assets/vimeo/${esc(pv.vimeo)}.webp)"></div>`
+        : pv.img
         ? `<img class="tile-bg" src="${esc(pv.img)}" alt="" loading="lazy">`
         : `<video class="tile-bg" muted loop playsinline preload="none" data-src="${esc(pv.mp4 || videoUrl(pv.video, "480p"))}"${pv.video ? ` poster="assets/posters/${pv.video.slice(7)}.webp"` : ""}></video>`;
       const pics = cols.flatMap((w) => w.items).filter((it) => it.type !== "loop").slice(0, 6);
       const mosaic = `<div class="tile-mosaic" aria-hidden="true">${pics.map((it) => `<img src="${esc(it.thumb)}" alt="" loading="lazy">`).join("")}</div>`;
-      return `<button class="tile fade" data-i="${i}">${mosaic}${bg}<span>${t.label}</span><small>${n} works</small></button>`;
+      return `<button class="tile fade${t.wide ? " wide" : ""}" data-i="${i}">${mosaic}${bg}<span>${t.label}</span><small>${n} works</small></button>`;
     })
     .join("");
 
@@ -159,7 +162,7 @@
     const html = row
       .map(({ w, it }) => {
         const ratio = Math.min(Math.max(it.w / it.h, 0.6), 1.9);
-        return `<figure class="strip-item" style="aspect-ratio:${ratio}" data-w="${WORKS.indexOf(w)}" data-k="${w.items.indexOf(it)}" title="${esc(w.title)}"><img src="${esc(it.thumb)}" alt="${esc(w.title)}" loading="lazy">${it.type === "video" ? '<div class="m-play"></div>' : ""}</figure>`;
+        return `<figure class="strip-item" style="aspect-ratio:${ratio}" data-w="${WORKS.indexOf(w)}" data-k="${w.items.indexOf(it)}" title="${esc(w.title)}"><img src="${esc(it.thumb)}" alt="${esc(w.title)}" loading="lazy">${it.type === "video" || it.type === "vimeo" ? '<div class="m-play"></div>' : ""}</figure>`;
       })
       .join("");
     $(`#strip${r + 1}`).innerHTML = html + html; // doubled so it never runs out
@@ -252,6 +255,14 @@
   onScroll();
 
   /* ---------- tiles: hover preview + open ---------- */
+  $$(".tile-vimeo").forEach((box) => {
+    if (!hoverable) return;
+    box.closest(".tile").addEventListener("mouseenter", () => {
+      if (box.firstChild) return;
+      box.innerHTML = `<iframe src="https://player.vimeo.com/video/${box.dataset.vimeo}?background=1&muted=1&loop=1&dnt=1" allow="autoplay" tabindex="-1" title=""></iframe>`;
+      const f = box.firstChild; f.onload = () => setTimeout(() => f.classList.add("ready"), 900);
+    }, { once: true });
+  });
   $$(".tile").forEach((tile) => {
     const v = $("video", tile);
     if (!v) return;
@@ -277,7 +288,7 @@
         const html = w.items
           .map((it) => {
             const k = flat.push({ it, w }) - 1;
-            return `<figure class="m-item" data-k="${k}"><img src="${esc(it.thumb)}" alt="${esc(w.title)}" loading="lazy" width="${it.w}" height="${it.h}">${it.type === "video" ? '<div class="m-play"></div>' : ""}</figure>`;
+            return `<figure class="m-item" data-k="${k}"><img src="${esc(it.thumb)}" alt="${esc(it.title || w.title)}" loading="lazy" width="${it.w}" height="${it.h}">${it.type === "video" || it.type === "vimeo" ? '<div class="m-play"></div>' : ""}${it.title ? `<figcaption>${esc(it.title)}</figcaption>` : ""}</figure>`;
           })
           .join("");
         return `<section class="group"><h4>${esc(w.title)}</h4><p>${esc(w.description)}</p><div class="masonry">${html}</div></section>`;
@@ -311,12 +322,14 @@
       Object.assign(v, { controls: true, autoplay: true, playsInline: true, poster: it.thumb, src: videoUrl(it.video) });
       v.onerror = () => { if (!v.dataset.fb) { v.dataset.fb = 1; v.src = videoUrl(it.video, "480p"); } };
       stage.appendChild(v);
+    } else if (it.type === "vimeo") {
+      stage.innerHTML = `<div class="lb-vimeo"><iframe src="https://player.vimeo.com/video/${esc(it.vimeo)}?autoplay=1&title=0&byline=0&portrait=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(it.title || w.title)}"></iframe></div>`;
     } else if (it.type === "loop") {
       stage.innerHTML = `<video src="${esc(it.src)}" autoplay muted loop playsinline></video>`;
     } else {
       stage.innerHTML = `<img src="${esc(it.src)}" alt="${esc(w.title)}">`;
     }
-    $("#lbCount").textContent = `${w.title}  ·  ${li + 1} / ${flat.length}`;
+    $("#lbCount").textContent = `${it.title || w.title}  ·  ${li + 1} / ${flat.length}`;
   }
   function openLb(k) { li = k; render(); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); }
   function closeLb() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); stage.innerHTML = ""; }

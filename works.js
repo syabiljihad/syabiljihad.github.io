@@ -2,10 +2,92 @@
    SENARAI KERJA (WORKS) — dijana daripada laman Wix asal.
    Setiap koleksi: title, subtitle, category, description,
    cover (nombor item untuk gambar muka depan, bermula 0), items.
-   Item jenis "video" dimainkan dari pelayan video Wix.
-   category: video | vfx | animation | 3d | branding | design
+   Item jenis "video" dimainkan dari pelayan video Wix; jenis "vimeo" dari Vimeo (id video).
+   category: motion | video | vfx | animation | 3d | branding | design
    ========================================================= */
 const WORKS = [
+ {
+  "id": "motion",
+  "title": "SaaS Launch & Motion Ads",
+  "subtitle": "Motion Design",
+  "category": "motion",
+  "description": "Launch videos, motion ads and product explainers for founders and startups. Animated in After Effects.",
+  "cover": 0,
+  "items": [
+   {
+    "type": "vimeo",
+    "title": "Nimbra",
+    "thumb": "assets/vimeo/1253476319.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476319"
+   },
+   {
+    "type": "vimeo",
+    "title": "Tunas Studio",
+    "thumb": "assets/vimeo/1253476375.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476375"
+   },
+   {
+    "type": "vimeo",
+    "title": "Lumio",
+    "thumb": "assets/vimeo/1253476322.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476322"
+   },
+   {
+    "type": "vimeo",
+    "title": "FuseAI",
+    "thumb": "assets/vimeo/1253476320.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476320"
+   },
+   {
+    "type": "vimeo",
+    "title": "Billowww",
+    "thumb": "assets/vimeo/1253476321.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476321"
+   },
+   {
+    "type": "vimeo",
+    "title": "Pacu",
+    "thumb": "assets/vimeo/1253476343.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476343"
+   },
+   {
+    "type": "vimeo",
+    "title": "Tidy",
+    "thumb": "assets/vimeo/1253476368.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476368"
+   },
+   {
+    "type": "vimeo",
+    "title": "Trakmed",
+    "thumb": "assets/vimeo/1253476370.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476370"
+   },
+   {
+    "type": "vimeo",
+    "title": "Scena",
+    "thumb": "assets/vimeo/1253476367.webp",
+    "w": 960,
+    "h": 540,
+    "vimeo": "1253476367"
+   }
+  ]
+ },
  {
   "id": "fresco-video",
   "title": "Fresco Cocoa",
