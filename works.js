@@ -41,7 +41,7 @@ const WORKS = [
    },
    {
     "type": "vimeo",
-    "title": "Billowww",
+    "title": "Billow",
     "thumb": "assets/vimeo/1253476321.webp",
     "w": 960,
     "h": 540,
