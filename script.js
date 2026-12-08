@@ -161,7 +161,7 @@
     const html = row
       .map(({ w, it }) => {
         const ratio = Math.min(Math.max(it.w / it.h, 0.6), 1.9);
-        return `<figure class="strip-item" style="aspect-ratio:${ratio}" data-w="${WORKS.indexOf(w)}" data-k="${w.items.indexOf(it)}" title="${esc(w.title)}"><img src="${esc(it.thumb)}" alt="${esc(w.title)}" loading="lazy">${it.type === "video" || it.type === "vimeo" ? '<div class="m-play"></div>' : ""}</figure>`;
+        return `<figure class="strip-item" style="aspect-ratio:${ratio}" data-w="${WORKS.indexOf(w)}" data-k="${w.items.indexOf(it)}" title="${esc(w.title)}"><img src="${esc(it.thumb)}" alt="${esc(w.title)}" loading="lazy">${it.type === "video" ? '<div class="m-play"></div>' : ""}</figure>`;
       })
       .join("");
     $(`#strip${r + 1}`).innerHTML = html + html; // doubled so it never runs out
@@ -287,7 +287,7 @@
         const html = w.items
           .map((it) => {
             const k = flat.push({ it, w }) - 1;
-            return `<figure class="m-item" data-k="${k}"><img src="${esc(it.thumb)}" alt="${esc(it.title || w.title)}" loading="lazy" width="${it.w}" height="${it.h}">${it.type === "video" || it.type === "vimeo" ? '<div class="m-play"></div>' : ""}${it.title ? `<figcaption>${esc(it.title)}</figcaption>` : ""}</figure>`;
+            return `<figure class="m-item"${it.type === "vimeo" ? ` data-vimeo="${esc(it.vimeo)}"` : ""} data-k="${k}"><img src="${esc(it.thumb)}" alt="${esc(it.title || w.title)}" loading="lazy" width="${it.w}" height="${it.h}">${it.type === "video" ? '<div class="m-play"></div>' : ""}${it.title ? `<figcaption>${esc(it.title)}</figcaption>` : ""}</figure>`;
           })
           .join("");
         return `<section class="group"><h4>${esc(w.title)}</h4><p>${esc(w.description)}</p><div class="masonry">${html}</div></section>`;
@@ -342,6 +342,23 @@
   $("#tiles").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) openCat(+t.dataset.i); });
   $("#panelClose").addEventListener("click", closePanel);
   body.addEventListener("click", (e) => { const m = e.target.closest(".m-item"); if (m) openLb(+m.dataset.k); });
+  if (hoverable) {
+    body.addEventListener("mouseover", (e) => {
+      const m = e.target.closest(".m-item[data-vimeo]");
+      if (!m || m.querySelector("iframe")) return;
+      const f = document.createElement("iframe");
+      f.src = `https://player.vimeo.com/video/${m.dataset.vimeo}?background=1&muted=1&loop=1&dnt=1`;
+      f.allow = "autoplay";
+      f.tabIndex = -1;
+      f.title = "";
+      f.onload = () => setTimeout(() => f.classList.add("ready"), 700);
+      m.insertBefore(f, m.querySelector("figcaption"));
+    });
+    body.addEventListener("mouseout", (e) => {
+      const m = e.target.closest(".m-item[data-vimeo]");
+      if (m && !m.contains(e.relatedTarget)) m.querySelector("iframe")?.remove();
+    });
+  }
 
   /* ---------- lightbox ---------- */
   const lb = $("#lightbox"), stage = $("#lbStage");
