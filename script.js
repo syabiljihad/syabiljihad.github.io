@@ -70,7 +70,6 @@
   $("#tiles").innerHTML = tiles
     .map((t, i) => {
       const cols = WORKS.filter((w) => w.category === t.cat);
-      const n = cols.reduce((a, w) => a + w.items.length, 0);
       const pv = t.preview;
       const bg = pv.vimeo
         ? `<div class="tile-bg tile-vimeo" data-vimeo="${esc(pv.vimeo)}" style="background-image:url(assets/vimeo/${esc(pv.vimeo)}.webp)"></div>`
@@ -79,7 +78,7 @@
         : `<video class="tile-bg" muted loop playsinline preload="none" data-src="${esc(pv.mp4 || videoUrl(pv.video, "480p"))}"${pv.video ? ` poster="assets/posters/${pv.video.slice(7)}.webp"` : ""}></video>`;
       const pics = cols.flatMap((w) => w.items).filter((it) => it.type !== "loop").slice(0, 6);
       const mosaic = `<div class="tile-mosaic" aria-hidden="true">${pics.map((it) => `<img src="${esc(it.thumb)}" alt="" loading="lazy">`).join("")}</div>`;
-      return `<button class="tile fade${t.wide ? " wide" : ""}" data-i="${i}">${mosaic}${bg}<span>${t.label}</span><small>${n} works</small></button>`;
+      return `<button class="tile fade${t.wide ? " wide" : ""}" data-i="${i}">${mosaic}${bg}<span>${t.label}</span></button>`;
     })
     .join("");
 

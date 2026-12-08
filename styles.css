@@ -167,14 +167,11 @@ img, video { display: block; max-width: 100%; }
 .tile-bg { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 0.5s, transform 1.2s var(--ease); }
 .tile::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,0.35), rgba(0, 0, 0, 0.75)); z-index: 1; transition: opacity 0.5s; }
 .tile span { position: relative; z-index: 2; font-stretch: 112%; font-weight: 900; text-transform: uppercase; font-size: clamp(1.5rem, 3.6vw, 2.9rem); line-height: 1.08; text-shadow: 0 0 6px rgba(255, 255, 255, 0.6), 0 0 24px rgba(255, 255, 255, 0.3); }
-.tile small { position: absolute; z-index: 2; bottom: 0.9rem; left: 0; right: 0; font-size: 0.8rem; color: var(--soft); opacity: 0; transition: opacity 0.4s; }
 .tile:hover { box-shadow: 0 0 28px rgba(255, 255, 255, 0.35); transform: translateY(-4px); }
 .tile:hover .tile-bg { opacity: 1; transform: none; }
-.tile:hover small { opacity: 1; }
 @media (hover: none) {
   .tile-mosaic { opacity: 0.35; }
   .tile-bg { display: none; }
-  .tile small { opacity: 1; }
 }
 
 /* ---------- CONTACT ---------- */
