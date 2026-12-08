@@ -122,14 +122,6 @@ const WORKS = [
    },
    {
     "type": "vimeo",
-    "title": "OpenBid",
-    "thumb": "assets/vimeo/1253489833.webp",
-    "w": 960,
-    "h": 540,
-    "vimeo": "1253489833"
-   },
-   {
-    "type": "vimeo",
     "title": "TabStickers",
     "thumb": "assets/vimeo/1253489837.webp",
     "w": 960,
