@@ -316,7 +316,8 @@
       items.forEach((it) => {
         const img = it.querySelector("img");
         const r = (+img.getAttribute("height") || 1) / (+img.getAttribute("width") || 1);
-        const c = h.indexOf(Math.min(...h));
+        const min = Math.min(...h);
+        const c = h.findIndex((x) => x <= min + 0.08); // near-equal columns: fill left first
         cols[c].appendChild(it);
         h[c] += r;
       });
