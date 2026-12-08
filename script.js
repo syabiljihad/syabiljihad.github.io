@@ -294,12 +294,36 @@
       })
       .join("");
     lastFocus = document.activeElement;
+    layoutMasonry();
     panel.scrollTop = 0;
     panel.classList.add("open");
     panel.setAttribute("aria-hidden", "false");
     document.body.classList.add("lock");
     $("#panelClose").focus({ preventScroll: true });
   }
+  // Row-order masonry: items keep their order left-to-right, top-first,
+  // each one dropped into the shortest column so the tops stay filled.
+  let masonryCols = 0;
+  function layoutMasonry(force = true) {
+    const width = body.clientWidth || innerWidth;
+    const n = width < 520 ? 2 : Math.max(2, Math.min(4, Math.floor((width + 13) / (240 + 13))));
+    if (!force && n === masonryCols) return;
+    masonryCols = n;
+    $$(".masonry", body).forEach((m) => {
+      const items = [...m.querySelectorAll(".m-item")].sort((x, y) => x.dataset.k - y.dataset.k);
+      const cols = Array.from({ length: n }, () => Object.assign(document.createElement("div"), { className: "m-col" }));
+      const h = new Array(n).fill(0);
+      items.forEach((it) => {
+        const img = it.querySelector("img");
+        const r = (+img.getAttribute("height") || 1) / (+img.getAttribute("width") || 1);
+        const c = h.indexOf(Math.min(...h));
+        cols[c].appendChild(it);
+        h[c] += r;
+      });
+      m.replaceChildren(...cols);
+    });
+  }
+  addEventListener("resize", () => { if (panel.classList.contains("open")) layoutMasonry(false); });
   function closePanel() {
     panel.classList.remove("open");
     panel.setAttribute("aria-hidden", "true");

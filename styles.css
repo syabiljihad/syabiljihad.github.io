@@ -199,8 +199,9 @@ img, video { display: block; max-width: 100%; }
 .group { margin-top: 2.5rem; }
 .group h4 { font-weight: 700; font-size: clamp(1.3rem, 2.4vw, 1.9rem); }
 .group p { color: var(--soft); margin: 0.3rem 0 1.4rem; max-width: 46rem; }
-.masonry { columns: 4 240px; column-gap: 0.8rem; }
-.m-item { break-inside: avoid; margin-bottom: 0.8rem; position: relative; overflow: hidden; border-radius: 6px; cursor: pointer; background: #111; }
+.masonry { display: flex; gap: 0.8rem; align-items: flex-start; }
+.m-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+.m-item { position: relative; overflow: hidden; border-radius: 6px; cursor: pointer; background: #111; }
 .m-item img { width: 100%; height: auto; transition: transform 0.6s var(--ease), opacity 0.3s; }
 .m-item:hover img { transform: scale(1.04); opacity: 0.85; }
 .m-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4rem 0.75rem 0.55rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); pointer-events: none; }
